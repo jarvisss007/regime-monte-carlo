@@ -64,8 +64,10 @@ in every model confidence set on every asset. It matches the
 $t$-pair's tail coverage (on WTI, GARCH-$t$, the $t$-HMM and MS-GARCH-$t$
 are all Kupiec-accepted at all three VaR levels; MS-GARCH-$t$ alone of the
 three fails the Christoffersen independence test, at 1\%), and repairs
-roughly half of the HMM's 2008 breach failure --- but it nowhere
-\emph{beats} GARCH-$t$. Regime structure becomes
+roughly half of the HMM's 2008 breach failure --- but it does not reliably
+\emph{beat} GARCH-$t$. Scoring VaR and expected shortfall jointly over all
+nine models agrees: GARCH-$t$ and both MS-GARCH variants are in every
+confidence set. Regime structure becomes
 free once tails are fat and variance adapts; it does not become profitable.
 Sophistication is not edge; the useful sophistication is a fat-tailed
 innovation, and it is available for one extra parameter.
@@ -296,8 +298,7 @@ EWMA(0.94)  & $3.260$ & $5.1$ & $3.052$ & $5.5$ & $2.401$ & $5.9$ \\
 21d rolling & $3.231$ & $5.9$ & $3.029$ & $5.9$ & $2.383$ & $7.2$ \\
 rule-based  & $3.207$ & $6.8$ & $3.021$ & $8.6$ & $2.301$ & $5.5$ \\
 \midrule
-Berkowitz $p$ (WTI) & & & & & \multicolumn{2}{r}{HMM-$t$ .95, HMM-N .87,}\\
-& & & & & \multicolumn{2}{r}{G-N .48, G-$t$ .16, rest $<10^{-10}$}\\
+\multicolumn{7}{l}{Berkowitz $p$ (WTI): HMM-$t$ .95, HMM-N .87, G-N .48, G-$t$ .16, rest $<10^{-10}$}\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -468,7 +469,8 @@ predictive density.
 
 The verdict is symmetric:
 \textbf{MS-GARCH joins the frontier without advancing it.} Nowhere does it
-beat GARCH-$t$ at conventional significance, on any of the eight criteria.
+beat GARCH-$t$ at conventional significance on any of the eight criteria above
+(the joint score of Section~\ref{sec:joint} gives one nominal exception).
 Regime structure becomes \emph{free} once tails are fat and variance
 adapts---a genuine improvement over the HMM, whose structure carried a
 measurable cost---but on univariate volatility and tail-risk criteria it
@@ -496,8 +498,56 @@ MS-GARCH-$t$ & $0.1$  & $-1.0$ & $1.5$ & 3.6 & 3.2 & $\mathbf{0.95}$ \\
 MS-GARCH-N   & $0.5$  & $-0.8$ & $1.0$ & 4.0 & 4.0 & $\mathbf{0.96}$ \\
 HMM-$t$      & $3.3$  & $2.6$  & $2.3$ & 6.7 & 4.0 & $\mathbf{1.09}$ \\
 \midrule
-in MCS (Q/L), all assets & \multicolumn{3}{l}{GARCH-$t$: 6/6 \quad
-MS-GARCH-$t$: 6/6 \quad HMM-$t$: 1/6} & & & \\
+\multicolumn{7}{l}{in MCS (Q/L), all assets: GARCH-$t$ 6/6, MS-GARCH-$t$ 6/6, HMM-$t$ 1/6} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scoring VaR and expected shortfall jointly}\label{sec:joint}
+Expected shortfall has no scoring function of its own, but the pair (VaR, ES)
+is jointly elicitable \citep{fissler2016}. We therefore score both together
+with the FZ0 loss of \citet{patton2019}: for return $y$, VaR forecast $v$ and
+ES forecast $e<0$ at level $\alpha$,
+\[
+L(y,v,e)=-\frac{1}{\alpha e}\,\mathbf{1}\{y\le v\}(v-y)+\frac{v}{e}+\log(-e)-1 .
+\]
+Unlike Table~\ref{tab:hybrid}, the model confidence sets here compare all nine
+models at once (Table~\ref{tab:joint}). The MS-GARCH variants keep their
+annual refits; the other models are refitted every 63 days.
+
+Three results stand out. First, GARCH-$t$ and both MS-GARCH variants are
+retained in all six asset--level cells; the $t$-HMM is retained in five, the
+Gaussian HMM in three, EWMA in one, and the rolling and rule-based
+forecasts in none. Second, the Student-$t$ version of GARCH, of the HMM and
+of MS-GARCH has a lower average loss than its Gaussian counterpart in all 18
+comparisons, with $|t|>1.96$ in 10 of them (Diebold--Mariano). Third, there
+is little evidence that anything improves on GARCH-$t$. MS-GARCH-$t$ has the
+lowest average loss on both equity indices, but of the 48 comparisons against
+GARCH-$t$ only one favours the challenger with $|t|>1.96$ (MS-GARCH-$t$,
+NASDAQ, 1\%, $t=-2.32$). We make no multiplicity correction, so a single such
+case is weak evidence.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Joint VaR--ES loss (FZ0; lower is better), all nine models.
+\textbf{Bold}: retained in the 10\% model confidence set for that column.}
+\label{tab:joint}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{S\&P 500} & \multicolumn{2}{c}{NASDAQ} & \multicolumn{2}{c}{WTI} \\
+model & 1\% & 2.5\% & 1\% & 2.5\% & 1\% & 2.5\% \\
+\midrule
+GARCH-$t$ & $\mathbf{-3.366}$ & $\mathbf{-3.604}$ & $\mathbf{-3.202}$ & $\mathbf{-3.430}$ & $\mathbf{-2.584}$ & $\mathbf{-2.824}$ \\
+GARCH-N & $\mathbf{-3.299}$ & $\mathbf{-3.590}$ & $-3.153$ & $\mathbf{-3.423}$ & $\mathbf{-2.527}$ & $-2.807$ \\
+MS-GARCH-$t$ & $\mathbf{-3.379}$ & $\mathbf{-3.613}$ & $\mathbf{-3.230}$ & $\mathbf{-3.440}$ & $\mathbf{-2.574}$ & $\mathbf{-2.821}$ \\
+MS-GARCH-N & $\mathbf{-3.367}$ & $\mathbf{-3.606}$ & $\mathbf{-3.192}$ & $\mathbf{-3.434}$ & $\mathbf{-2.567}$ & $\mathbf{-2.819}$ \\
+HMM-$t$ & $\mathbf{-3.261}$ & $\mathbf{-3.528}$ & $\mathbf{-3.224}$ & $\mathbf{-3.419}$ & $\mathbf{-2.543}$ & $-2.792$ \\
+HMM-N & $\mathbf{-3.216}$ & $\mathbf{-3.521}$ & $-3.166$ & $-3.385$ & $\mathbf{-2.525}$ & $-2.781$ \\
+EWMA & $-3.126$ & $\mathbf{-3.515}$ & $-3.038$ & $-3.367$ & $-2.447$ & $-2.778$ \\
+21-day rolling & $-2.934$ & $-3.426$ & $-2.895$ & $-3.298$ & $-2.346$ & $-2.720$ \\
+Rule-based & $-2.959$ & $-3.404$ & $-2.968$ & $-3.314$ & $-2.199$ & $-2.618$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -553,16 +603,18 @@ extra parameter supplies the same fat tail without the state ceiling that
 failed in 2008. Fielding the theoretically-motivated hybrid completes the
 account: Markov-switching GARCH inherits the recursion's accuracy and the
 mixture's tails, repairs most of the crisis fragility, joins the model
-confidence sets everywhere---and advances the frontier nowhere. The regime
+confidence sets everywhere---yet shows no reliable gain over GARCH-$t$. The regime
 machinery's durable contribution is descriptive. The durable practical
 lesson is cheaper than the machinery: model the tail, and let the variance
 be recursive.
 
 \section*{Reproducibility}
+\sloppy
 \texttt{python run\_full\_study\_v2.py} reproduces the seven-model tables
 (per-asset checkpoints in \texttt{results/v2\_*.csv});
 \texttt{run\_hybrid\_study.py} reproduces Section~\ref{sec:hybrid} and
-Table~\ref{tab:hybrid}; \texttt{run\_ksweep\_v2.py} reproduces
+Table~\ref{tab:hybrid}; \texttt{run\_joint\_scores.py} reproduces
+Section~\ref{sec:joint} and Table~\ref{tab:joint}; \texttt{run\_ksweep\_v2.py} reproduces
 Section~\ref{sec:k}; \texttt{plots\_hmm.py} reproduces
 Figure~\ref{fig:states}. The cached input data ship in \texttt{data/}.
 \texttt{pytest} (23 tests) verifies the HMM, $t$-HMM, GARCH, MS-GARCH,
@@ -570,7 +622,7 @@ VaR/ES and calibration-test implementations against synthetic data with
 known properties---including recovery of a known simulated MS-GARCH---in
 CI on every commit.
 
-\begin{thebibliography}{18}
+\begin{thebibliography}{20}
 \bibitem[Ang \& Bekaert(2002)]{ang2002}
 Ang, A., \& Bekaert, G. (2002). International asset allocation with
 regime shifts. \emph{Review of Financial Studies}, 15(4), 1137--1187.
@@ -596,6 +648,10 @@ Christoffersen, P.~F. (1998). Evaluating interval forecasts.
 \bibitem[Diebold \& Mariano(1995)]{diebold1995}
 Diebold, F.~X., \& Mariano, R.~S. (1995). Comparing predictive accuracy.
 \emph{Journal of Business \& Economic Statistics}, 13(3), 253--263.
+
+\bibitem[Fissler \& Ziegel(2016)]{fissler2016}
+Fissler, T., \& Ziegel, J.~F. (2016). Higher order elicitability and
+Osband's principle. \emph{Annals of Statistics}, 44(4), 1680--1707.
 
 \bibitem[Guidolin \& Timmermann(2007)]{guidolin2007}
 Guidolin, M., \& Timmermann, A. (2007). Asset allocation under multivariate
@@ -637,6 +693,11 @@ optimization across hidden market regimes. \emph{Quantitative Finance},
 \bibitem[Patton(2011)]{patton2011}
 Patton, A.~J. (2011). Volatility forecast comparison using imperfect
 volatility proxies. \emph{Journal of Econometrics}, 160(1), 246--256.
+
+\bibitem[Patton et al.(2019)]{patton2019}
+Patton, A.~J., Ziegel, J.~F., \& Chen, R. (2019). Dynamic semiparametric
+models for expected shortfall (and Value-at-Risk). \emph{Journal of
+Econometrics}, 211(2), 388--413.
 
 \bibitem[Politis \& Romano(1994)]{politis1994}
 Politis, D.~N., \& Romano, J.~P. (1994). The stationary bootstrap.

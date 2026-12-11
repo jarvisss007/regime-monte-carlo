@@ -152,4 +152,6 @@ Data: S&P 500 daily closes bundled in the `arch` package — no API keys needed.
 ## Status
 
 Study complete (LAB-001, 2026-10-17): results stand and no scheduled work runs.
-Paper wording corrected 2026-12-10; no results changed.
+Paper updated 2026-12-10: wording and table layout corrected, and joint
+VaR/ES scoring of all nine models added (`run_joint_scores.py`,
+`results/joint_*.csv`). Earlier results are unchanged.
