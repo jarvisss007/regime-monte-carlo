@@ -23,9 +23,8 @@ commit.}}
 \maketitle
 
 \begin{abstract}
-\noindent Hidden Markov models (HMMs) occupy a storied place in quantitative
-finance: the Baum--Welch algorithm was co-invented by Leonard Baum, Jim
-Simons' first partner at Renaissance Technologies. We ask whether the
+\noindent Hidden Markov models (HMMs) are a long-standing tool in quantitative
+finance. We ask whether the
 machinery pays its way out of sample---and, when it does, \emph{which
 ingredient} is doing the work: the hidden Markov dynamics, or merely the fat
 tails of the implied mixture distribution. We evaluate seven models
@@ -48,7 +47,7 @@ statistically correct on WTI, while every Gaussian model---including the
 Gaussian HMM's own mixture---over-breaches; expected-shortfall ratios show
 the same split (fat-tailed models 1.00--1.11, Gaussian models 1.11--1.25).
 \emph{Third}, crisis windows reverse the picture in an instructive way: in
-the 2008 collapse the HMMs breached a 1\% VaR on 7--8\% of S\&P days---their
+the 2008 collapse the HMMs breached a 1\% VaR on 6.7--7.9\% of S\&P days---their
 volatility ceiling, estimated on pre-crisis history, could not reach
 2008 levels---while recursive-variance models adapted within days. Hidden
 states retain genuine descriptive value (they discover the leverage effect
@@ -59,8 +58,9 @@ Markov dynamics. Volatility-targeting overlays improve equity Sharpe ratios
 under every forecaster yet no improvement survives a stationary-bootstrap
 test. Completing the arc, we field the hybrid these results motivate:
 Markov-switching GARCH \citep{haas2004} --- persistent hidden states, each
-carrying its own GARCH recursion. It becomes the first model in the study to
-join GARCH-$t$ in every model confidence set on every asset, matches the
+carrying its own GARCH recursion. In a four-model comparison (both
+MS-GARCH variants, GARCH-$t$ and the $t$-HMM), it and GARCH-$t$ are retained
+in every model confidence set on every asset. It matches the
 $t$-pair's tail coverage (on WTI, GARCH-$t$, the $t$-HMM and MS-GARCH-$t$
 are all Kupiec-accepted at all three VaR levels; MS-GARCH-$t$ alone of the
 three fails the Christoffersen independence test, at 1\%), and repairs
@@ -72,15 +72,13 @@ innovation, and it is available for one extra parameter.
 \end{abstract}
 
 \section{Introduction}
-The romance of regime-switching models in finance begins with a
-biographical fact: before founding Renaissance Technologies, Jim Simons
-partnered with Leonard Baum, co-inventor of the algorithm \citep{baum1970}
-that made hidden Markov models estimable. The intellectual bet---that
+Regime-switching models in finance rest on the algorithm of
+\citet{baum1970}, which made hidden Markov models estimable. The intellectual bet---that
 markets, like speech, are driven by unobservable states inferable from
 noisy observations---has attracted researchers ever since
 \citep{hamilton1989, ryden1998, ang2002, guidolin2007, nystrup2018}.
 
-This paper asks the question an allocator (or a sceptical PhD committee)
+This paper asks the question an allocator
 would ask---\emph{does the machinery pay its way out of sample?}---and
 pushes it one step further than the usual horse race. A hidden-Markov
 mixture differs from a one-line variance recursion in two separable ways:
@@ -430,12 +428,14 @@ Student-$t$ and Normal variants through the identical gauntlet against the
 two incumbent champions (Table~\ref{tab:hybrid}). Three results.
 
 \emph{First, the point-forecast gap closes completely.} MS-GARCH-$t$ is
-the first model in this study that is statistically indistinguishable from
+statistically indistinguishable from
 GARCH-$t$ on QLIKE on every asset (DM $t = 0.06$, $-1.0$, $1.5$; on NASDAQ
-its point estimate is in fact the better one), and the first to join
-GARCH-$t$ in \emph{every} 10\% model confidence set---QLIKE and log
-score, all three assets---sets from which the $t$-HMM is excluded on five
-of six occasions. Once within-regime variance adapts, regime structure no
+its point estimate is in fact the better one). The 10\% model confidence sets
+in this section are computed over the four models of Table~\ref{tab:hybrid}
+only, so they are not comparable with those of the seven-model tables. Within
+this smaller set, MS-GARCH-$t$ and GARCH-$t$ are retained on all three assets
+under both QLIKE and log score, while the $t$-HMM is excluded on five of six
+occasions. Once within-regime variance adapts, regime structure no
 longer costs accuracy. The three-state HMM's deficit was discreteness, not
 the hidden chain itself.
 
@@ -466,7 +466,7 @@ training history: the mixture must first reallocate probability mass to
 the turbulent regime before that regime's recursion dominates the
 predictive density.
 
-The verdict is symmetric and, we think, the paper's most useful sentence:
+The verdict is symmetric:
 \textbf{MS-GARCH joins the frontier without advancing it.} Nowhere does it
 beat GARCH-$t$ at conventional significance, on any of the eight criteria.
 Regime structure becomes \emph{free} once tails are fat and variance
@@ -481,7 +481,8 @@ decision rules.
 \centering
 \caption{The hybrid against the incumbents. DM $t$: QLIKE loss vs
 GARCH-$t$ (positive $=$ GARCH-$t$ better; $|t|<1.96$ $=$ statistical tie).
-MCS: membership in the 10\% model confidence sets (QLIKE\,/\,log score).
+MCS: membership in the 10\% model confidence sets (QLIKE\,/\,log score),
+computed over these four models only.
 1\% hit: VaR breach rate, \textbf{bold} if Kupiec-accepted. GFC/COVID:
 1\% breach rates inside the S\&P 2008--09 and 2020 windows.}
 \label{tab:hybrid}
@@ -525,7 +526,7 @@ alternative before the dynamics get the credit. The hybrid experiment
 give the regimes adaptive within-state variance and the structural cost
 vanishes---MS-GARCH-$t$ ties the champion everywhere---yet no premium
 appears. On univariate volatility and tail-risk criteria, regime dynamics
-are at best free. The Renaissance lesson survives in amended form: Baum's
+are at best free. In short, the hidden-state
 mathematics genuinely sees structure that filters do not---but seeing
 structure and forecasting from it are different trades.
 
